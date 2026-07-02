@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>CPU HELP</title>
+<meta name="theme-color" content="#2A1D4E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CPU HELP">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Hotline on Emergencies for Learners and Parents — Central Philippine University">
+<style>
+  :root{
+    --gold:#F4C13D;
+    --gold2:#FFDD70;
+    --gold3:#B8860B;
+    --purple:#3E2B72;
+    --purple2:#2A1D4E;
+    --deep:#150E2B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--deep);overflow:hidden}
+  #appFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--deep)}
+
+  /* ---------- splash ---------- */
+  #splash{
+    position:fixed;inset:0;z-index:10;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:20px;
+    background:radial-gradient(circle at 50% 38%, var(--purple2) 0%, var(--deep) 72%);
+    transition:opacity .5s ease, visibility .5s ease;
+    padding:24px;
+  }
+  #splash.hide{opacity:0;visibility:hidden}
+
+  .logo-wrap{
+    position:relative;width:172px;height:172px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .logo-wrap img{
+    width:132px;height:132px;
+    filter:drop-shadow(0 0 22px rgba(244,193,61,.55));
+    position:relative;z-index:2;
+    object-fit:contain;
+    animation:beat 1.9s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1)}
+    18%{transform:scale(1.06)}
+    32%{transform:scale(.99)}
+    46%{transform:scale(1.04)}
+    60%{transform:scale(1)}
+  }
+  .pulse-ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:1.5px solid rgba(244,193,61,.55);
+    animation:pulseRing 1.9s ease-out infinite;
+  }
+  .pulse-ring.r2{animation-delay:.6s}
+  @keyframes pulseRing{
+    0%{transform:scale(.62);opacity:.8}
+    80%{opacity:0}
+    100%{transform:scale(1.05);opacity:0}
+  }
+
+  /* ---------- lifeline (ECG heartbeat monitor) ---------- */
+  .lifeline-wrap{
+    width:min(320px,84vw);height:52px;position:relative;overflow:hidden;
+    border-top:1px solid rgba(244,193,61,.18);
+    border-bottom:1px solid rgba(244,193,61,.18);
+  }
+  .lifeline-track{
+    position:absolute;top:0;left:0;height:100%;width:200%;
+    display:flex;
+    animation:scanline 3.2s linear infinite;
+  }
+  .lifeline-track svg{width:50%;height:100%;flex-shrink:0;display:block}
+  .ecg-path{
+    fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(244,193,61,.85));
+  }
+  @keyframes scanline{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+  .lifeline-fade{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,var(--deep) 0%,transparent 8%,transparent 92%,var(--deep) 100%);
+  }
+
+  .brand{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:#ffffff;font-weight:800;font-size:21px;letter-spacing:.5px;
+    text-shadow:0 0 20px rgba(244,193,61,.35);
+    text-align:center;
+  }
+  .brand span{color:var(--gold)}
+  .tagline{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:#8a80a8;font-size:11px;letter-spacing:2.6px;
+    text-transform:uppercase;margin-top:-12px;text-align:center;max-width:280px;
+  }
+
+  .retry{margin-top:2px;display:none;font-family:-apple-system,sans-serif}
+  .retry a{color:var(--gold);font-size:13px;text-decoration:underline;cursor:pointer}
+
+  /* ---------- install banner ---------- */
+  #installBanner{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:none;
+    padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(100deg,var(--purple2),var(--purple));
+    box-shadow:0 -8px 26px rgba(0,0,0,.35);
+    align-items:center;gap:12px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    animation:slideUp .4s cubic-bezier(.2,.8,.2,1);
+    border-top:1px solid rgba(244,193,61,.3);
+  }
+  #installBanner.show{display:flex}
+  @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  #installBanner .ib-icon{
+    width:42px;height:42px;border-radius:12px;flex-shrink:0;
+    background:rgba(244,193,61,.14);display:flex;align-items:center;justify-content:center;
+  }
+  #installBanner .ib-icon img{width:28px;height:28px;object-fit:contain}
+  #installBanner .ib-text{flex:1;min-width:0}
+  #installBanner .ib-text b{display:block;color:#fff;font-size:13.5px;font-weight:800}
+  #installBanner .ib-text small{display:block;color:#c9c0e2;font-size:11.5px;margin-top:2px;line-height:1.35}
+  #installBanner .ib-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  #installBanner button{
+    font-family:inherit;border:none;cursor:pointer;border-radius:10px;
+  }
+  #installBanner .ib-install{
+    background:var(--gold);color:#3a2a06;font-weight:800;font-size:12.5px;
+    padding:9px 14px;white-space:nowrap;
+  }
+  #installBanner .ib-dismiss{
+    background:transparent;color:#a89bd1;font-size:18px;line-height:1;padding:6px 4px;
+  }
+</style>
+</head>
+<body>
+  <iframe
+    id="appFrame"
+    title="CPU HELP"
+    allow="camera; clipboard-write; clipboard-read">
+  </iframe>
+
+  <div id="splash">
+    <div class="logo-wrap">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring r2"></div>
+      <img src="icon-192.png" alt="CPU HELP">
+    </div>
+    <div class="brand">CPU <span>HELP</span></div>
+    <div class="tagline">Hotline on Emergencies for Learners &amp; Parents</div>
+
+    <div class="lifeline-wrap">
+      <div class="lifeline-track">
+        <svg viewBox="0 0 300 52" preserveAspectRatio="none">
+          <polyline class="ecg-path" points="0,26 34,26 44,26 51,10 58,42 65,4 72,48 79,26 88,26 152,26 162,26 169,10 176,42 183,4 190,48 197,26 206,26 270,26 280,26 287,10 294,42 300,26"/>
+        </svg>
+        <svg viewBox="0 0 300 52" preserveAspectRatio="none">
+          <polyline class="ecg-path" points="0,26 34,26 44,26 51,10 58,42 65,4 72,48 79,26 88,26 152,26 162,26 169,10 176,42 183,4 190,48 197,26 206,26 270,26 280,26 287,10 294,42 300,26"/>
+        </svg>
+      </div>
+      <div class="lifeline-fade"></div>
+    </div>
+
+    <div class="retry" id="retry">
+      <a id="retryLink">Taking too long? Tap to retry</a>
+    </div>
+  </div>
+
+  <div id="installBanner">
+    <div class="ib-icon"><img src="icon-192.png" alt=""></div>
+    <div class="ib-text" id="ibText">
+      <b>Install CPU HELP</b>
+      <small>Add it to your home screen for one-tap access.</small>
+    </div>
+    <div class="ib-actions" id="ibActions">
+      <button class="ib-install" id="ibInstall">Install</button>
+      <button class="ib-dismiss" id="ibDismiss" aria-label="Dismiss">&#10005;</button>
+    </div>
+  </div>
+
+<script>
+  // ---- Hardcoded Apps Script web app URL ----
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbwEEqiQuYHtJdkwKacAXha4VQl9x7wVnIs7PxEl_dcTgV8j-xaQ9uqvSTFfBAAq3vrrmA/exec';
+
+  var frame  = document.getElementById('appFrame');
+  var splash = document.getElementById('splash');
+  var retry  = document.getElementById('retry');
+  var hidden = false;
+
+  function hideSplash(){ if(hidden) return; hidden = true; splash.classList.add('hide'); maybeShowInstallBanner(); }
+
+  frame.addEventListener('load', function(){ setTimeout(hideSplash, 350); });
+
+  setTimeout(function(){ if(!hidden) retry.style.display = 'block'; }, 15000);
+  document.getElementById('retryLink').addEventListener('click', function(){
+    retry.style.display = 'none';
+    frame.src = APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+  });
+
+  frame.src = APP_URL;
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+
+  /* ================= INSTALL BANNER ================= */
+  var DISMISS_KEY = 'cpuhelp_install_dismissed_at';
+  var DISMISS_DAYS = 10;
+  var banner   = document.getElementById('installBanner');
+  var btnInstall = document.getElementById('ibInstall');
+  var btnDismiss = document.getElementById('ibDismiss');
+  var ibText   = document.getElementById('ibText');
+  var ibActions = document.getElementById('ibActions');
+  var deferredPrompt = null;
+
+  function isStandalone(){
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+  function isIOS(){
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent) && !window.MSStream;
+  }
+  function recentlyDismissed(){
+    var t = localStorage.getItem(DISMISS_KEY);
+    if(!t) return false;
+    var days = (Date.now() - parseInt(t,10)) / 86400000;
+    return days < DISMISS_DAYS;
+  }
+  function dismissBanner(){
+    banner.classList.remove('show');
+    localStorage.setItem(DISMISS_KEY, String(Date.now()));
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', function(){
+    dismissBanner();
+    deferredPrompt = null;
+  });
+
+  function maybeShowInstallBanner(){
+    if (isStandalone() || recentlyDismissed()) return;
+
+    if (isIOS()) {
+      // iOS has no beforeinstallprompt — show manual instructions
+      ibText.innerHTML = '<b>Install CPU HELP</b><small>Tap the Share icon, then "Add to Home Screen".</small>';
+      ibActions.innerHTML = '';
+      var closeBtn = document.createElement('button');
+      closeBtn.className = 'ib-dismiss';
+      closeBtn.setAttribute('aria-label','Dismiss');
+      closeBtn.innerHTML = '&#10005;';
+      closeBtn.addEventListener('click', dismissBanner);
+      ibActions.appendChild(closeBtn);
+      setTimeout(function(){ banner.classList.add('show'); }, 900);
+      return;
+    }
+
+    // Android / Chrome / Edge — wait up to 4s for beforeinstallprompt to fire
+    var waited = 0;
+    var check = setInterval(function(){
+      waited += 300;
+      if (deferredPrompt) {
+        clearInterval(check);
+        banner.classList.add('show');
+      } else if (waited >= 4000) {
+        clearInterval(check);
+      }
+    }, 300);
+  }
+
+  btnInstall.addEventListener('click', function(){
+    if (!deferredPrompt) { dismissBanner(); return; }
+    banner.classList.remove('show');
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(function(){ deferredPrompt = null; });
+  });
+  btnDismiss.addEventListener('click', dismissBanner);
+</script>
+</body>
+</html>
